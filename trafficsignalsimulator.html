@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Realistic Traffic Signal Simulator</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center bg-gray-100 font-sans">
+
+  <h1 class="text-3xl font-bold mb-8 text-gray-800">🚦 4-Way Traffic Signal Simulator</h1>
+
+  <div class="flex gap-10">
+    <!-- Traffic Light 1 -->
+    <div class="bg-gray-800 p-4 rounded-lg shadow-lg flex flex-col items-center gap-2">
+      <div id="light1-red" class="w-14 h-14 bg-red-600 rounded-full opacity-50"></div>
+      <div id="light1-yellow" class="w-14 h-14 bg-yellow-500 rounded-full opacity-50"></div>
+      <div id="light1-green" class="w-14 h-14 bg-green-600 rounded-full opacity-50"></div>
+      <span class="text-white mt-2 font-medium">Light 1</span>
+    </div>
+
+    <!-- Traffic Light 2 -->
+    <div class="bg-gray-800 p-4 rounded-lg shadow-lg flex flex-col items-center gap-2">
+      <div id="light2-red" class="w-14 h-14 bg-red-600 rounded-full opacity-50"></div>
+      <div id="light2-yellow" class="w-14 h-14 bg-yellow-500 rounded-full opacity-50"></div>
+      <div id="light2-green" class="w-14 h-14 bg-green-600 rounded-full opacity-50"></div>
+      <span class="text-white mt-2 font-medium">Light 2</span>
+    </div>
+
+    <!-- Traffic Light 3 -->
+    <div class="bg-gray-800 p-4 rounded-lg shadow-lg flex flex-col items-center gap-2">
+      <div id="light3-red" class="w-14 h-14 bg-red-600 rounded-full opacity-50"></div>
+      <div id="light3-yellow" class="w-14 h-14 bg-yellow-500 rounded-full opacity-50"></div>
+      <div id="light3-green" class="w-14 h-14 bg-green-600 rounded-full opacity-50"></div>
+      <span class="text-white mt-2 font-medium">Light 3</span>
+    </div>
+
+    <!-- Traffic Light 4 -->
+    <div class="bg-gray-800 p-4 rounded-lg shadow-lg flex flex-col items-center gap-2">
+      <div id="light4-red" class="w-14 h-14 bg-red-600 rounded-full opacity-50"></div>
+      <div id="light4-yellow" class="w-14 h-14 bg-yellow-500 rounded-full opacity-50"></div>
+      <div id="light4-green" class="w-14 h-14 bg-green-600 rounded-full opacity-50"></div>
+      <span class="text-white mt-2 font-medium">Light 4</span>
+    </div>
+  </div>
+
+  <script>
+    // Traffic light objects
+    const lights = [
+      { red: document.getElementById("light1-red"), yellow: document.getElementById("light1-yellow"), green: document.getElementById("light1-green") },
+      { red: document.getElementById("light2-red"), yellow: document.getElementById("light2-yellow"), green: document.getElementById("light2-green") },
+      { red: document.getElementById("light3-red"), yellow: document.getElementById("light3-yellow"), green: document.getElementById("light3-green") },
+      { red: document.getElementById("light4-red"), yellow: document.getElementById("light4-yellow"), green: document.getElementById("light4-green") }
+    ];
+
+    let currentIndex = 0;
+
+    // Reset all lights: green & yellow off, red on
+    function resetAllRed() {
+      lights.forEach(light => {
+        light.red.style.opacity = 1;
+        light.yellow.style.opacity = 0.5;
+        light.green.style.opacity = 0.5;
+      });
+    }
+
+    function trafficCycle() {
+      resetAllRed(); // all others red
+
+      const current = lights[currentIndex];
+
+      // Turn current green
+      current.red.style.opacity = 0.5;
+      current.green.style.opacity = 1;
+
+      // Switch to yellow after 3s
+      setTimeout(() => {
+        current.green.style.opacity = 0.5;
+        current.yellow.style.opacity = 1;
+      }, 3000);
+
+      // Move to next light after 5s
+      currentIndex = (currentIndex + 1) % lights.length;
+    }
+
+    // Start simulation
+    trafficCycle();           // initial call
+    setInterval(trafficCycle, 3000); // repeat every 5s
+  </script>
+
+</body>
+</html>

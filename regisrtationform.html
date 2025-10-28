@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Registration Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gray-300 font-sans">
+
+  <div class="bg-white p-8 rounded-xl shadow-xl w-96">
+    <h1 class="text-2xl font-bold text-center mb-6">Registration Form</h1>
+
+    <form id="regForm" class="flex flex-col gap-4">
+      <!-- Email -->
+      <input type="email" id="email" placeholder="Email" class="border-2 border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+      <!-- Phone -->
+      <input type="tel" id="phone" placeholder="Phone" class="border-2 border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+      <!-- Password -->
+      <div class="relative">
+        <input type="password" id="password" placeholder="Password" class="border-2 border-gray-300 rounded-lg p-2 w-full pr-10 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <span id="togglePass" class="absolute right-2 top-2 cursor-pointer text-gray-500">👁️</span>
+      </div>
+
+      <!-- Confirm Password -->
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" class="border-2 border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+      <!-- Captcha -->
+      <div class="flex items-center gap-2">
+        <div id="captcha" class="bg-gray-200 px-3 py-2 rounded font-mono select-none"></div>
+        <button type="button" id="refreshCaptcha" class="bg-blue-400 text-white px-2 py-1 rounded">⟳</button>
+      </div>
+      <input type="text" id="captchaInput" placeholder="Enter Captcha" class="border-2 border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+      <!-- Submit -->
+      <button type="submit" id="submitBtn" disabled class="bg-green-400 text-white px-4 py-2 rounded font-semibold hover:bg-green-500 disabled:opacity-50">
+        Register
+      </button>
+    </form>
+  </div>
+
+  <script>
+    const email = document.getElementById("email");
+    const phone = document.getElementById("phone");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const captchaDiv = document.getElementById("captcha");
+    const captchaInput = document.getElementById("captchaInput");
+    const refreshCaptcha = document.getElementById("refreshCaptcha");
+    const submitBtn = document.getElementById("submitBtn");
+    const togglePass = document.getElementById("togglePass");
+
+    let captchaCode = "";
+
+    // Generate simple 5-letter captcha
+    function generateCaptcha() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      captchaCode = "";
+      for(let i=0;i<5;i++){
+        captchaCode += chars.charAt(Math.floor(Math.random()*chars.length));
+      }
+      captchaDiv.textContent = captchaCode;
+    }
+
+    generateCaptcha();
+    refreshCaptcha.addEventListener("click", generateCaptcha);
+
+    // Show/hide password
+    togglePass.addEventListener("click", () => {
+      password.type = password.type === "password" ? "text" : "password";
+    });
+
+    // Enable submit button if all fields valid
+    function validateForm() {
+      if(email.value && phone.value && password.value && confirmPassword.value &&
+         password.value === confirmPassword.value &&
+         captchaInput.value.toUpperCase() === captchaCode.toUpperCase()) {
+        submitBtn.disabled = false;
+      } else {
+        submitBtn.disabled = true;
+      }
+    }
+
+    [email, phone, password, confirmPassword, captchaInput].forEach(input => {
+      input.addEventListener("input", validateForm);
+    });
+
+    document.getElementById("regForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      alert("Registration Successful!");
+      // Reset form
+      email.value = phone.value = password.value = confirmPassword.value = captchaInput.value = "";
+      generateCaptcha();
+      submitBtn.disabled = true;
+    });
+  </script>
+
+</body>
+</html>

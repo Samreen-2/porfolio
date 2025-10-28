@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Paragraph Example</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-200 min-h-screen flex flex-col items-center justify-center font-sans">
+
+  <div class="text-center">
+    <h1 class="text-2xl font-semibold text-gray-800 mb-6">
+      Add Paragraph Using JavaScript
+    </h1>
+
+    <!-- Empty div -->
+    <div id="myDiv"
+         class="w-80 h-40 border border-gray-500 rounded-lg flex items-center justify-center bg-white mb-4">
+    </div>
+
+    <!-- Button-->
+    <button onclick="addParagraph()"
+            class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-violet-600">
+      Add Paragraph
+    </button>
+  </div>
+
+  <script>
+    function addParagraph() {
+      const div = document.getElementById("myDiv");
+      div.innerHTML = ""; 
+
+      // create and style the new paragraph
+      const p = document.createElement("p");
+      p.textContent = "Hello! This paragraph was added using JavaScript.";
+      p.className = "text-green-700 font-medium text-center";
+
+      div.appendChild(p);
+    }
+  </script>
+
+</body>
+</html>

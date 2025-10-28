@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Image Slider</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex flex-col items-center justify-center min-h-screen bg-blue-400">
+
+  <!-- Slider -->
+
+  <div class="flex items-center justify-evenly">
+    <div>
+      <button id="prevBtn"
+        class="top-1/2 left-2 transform -translate-y-1/2 bg-black text-white px-2 py-1 m-6 rounded">Prev</button>
+    </div>
+    <!-- Image -->
+    <div class="w-80 h-60 border rounded-lg overflow-hidden relative ">
+      <img id="sliderImage" class="w-full h-full object-cover" src="" alt="Image Slider">
+    </div>
+    <div>
+      <button id="nextBtn"
+        class="top-1/2 right-2 transform -translate-y-1/2 bg-black text-white px-2 py-1 m-6 rounded">Next</button>
+    </div>
+
+  </div>
+
+  <script>
+
+    const images = [
+      "https://thvnext.bing.com/th/id/OIP.kGmuLIMjc1TVVqyC43yAZgHaEK?w=267&h=180&c=7&r=0&o=7&cb=12&dpr=1.3&pid=1.7&rm=3",
+      "https://thvnext.bing.com/th/id/OIP.QVBY30VqTi-tlYt_BaoGqAHaEo?w=311&h=180&c=7&r=0&o=7&cb=12&dpr=1.3&pid=1.7&rm=3",
+      "https://thvnext.bing.com/th/id/OIP.MqYMPjS7Y9LRLDm55_6wvgHaEK?w=331&h=186&c=7&r=0&o=7&cb=12&dpr=1.3&pid=1.7&rm=3"
+    ];
+
+    let currentIndex = 0;
+    const sliderImage = document.getElementById('sliderImage');
+
+    function changeImage(direction) {
+      // direction = 1 for next, -1 for previous
+      currentIndex = (currentIndex + direction + images.length) % images.length;
+      sliderImage.src = images[currentIndex];
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => changeImage(1));
+    document.getElementById('prevBtn').addEventListener('click', () => changeImage(-1));
+    setInterval(nextImage, 3000);
+
+  </script>
+
+</body>
+
+</html>
